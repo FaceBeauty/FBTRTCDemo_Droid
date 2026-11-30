@@ -99,6 +99,9 @@
     private FBTakephotoButton btnShutter1;
     private AppCompatImageView shutterIv;
     private AppCompatTextView tvFilterType;
+    private AppCompatTextView tvPanelBeauty;
+    private AppCompatTextView tvPanelLightMakeup;
+    private AppCompatTextView tvPanelSticker;
     private TextView tiInteractionHint;
 
     private StickerView stickerView;
@@ -216,6 +219,18 @@
       tiInteractionHint = findViewById(R.id.interaction_hint);
       stickerView = findViewById(R.id.sl_sticker_layout);
       stickerView.setMinStickerSizeScale(0.9f);
+      tvPanelBeauty = findViewById(R.id.tv_panel_beauty);
+      tvPanelLightMakeup = findViewById(R.id.tv_panel_light_makeup);
+      tvPanelSticker = findViewById(R.id.tv_panel_sticker);
+      tvPanelBeauty.setOnClickListener(new View.OnClickListener() {
+        @Override public void onClick(View v) { showPanel(FBViewState.BEAUTY); }
+      });
+      tvPanelLightMakeup.setOnClickListener(new View.OnClickListener() {
+        @Override public void onClick(View v) { showPanel(FBViewState.LIGHT_MAKEUP); }
+      });
+      tvPanelSticker.setOnClickListener(new View.OnClickListener() {
+        @Override public void onClick(View v) { showPanel(FBViewState.STICKER); }
+      });
       //初始化View的时候记得把美颜的参数进行应用
       FBUICacheUtils.initCache(true);
       //获取屏幕宽高
@@ -227,9 +242,6 @@
           @Override
           public void onClick(View view) {
               showPanel(FBViewState.BEAUTY);//美颜-美型-滤镜
-              //                showPanel(FBViewState.LIGHT_MAKEUP);//轻彩妆
-              //       showPanel(FBViewState.MASK);//面具
-              //       showPanel(FBViewState.STICKER);//贴纸
           }
       });
     }
