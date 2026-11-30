@@ -2,7 +2,6 @@ apply plugin: 'com.android.application'
 
 android {
     compileSdkVersion rootProject.ext.compileSdkVersion
-    buildToolsVersion rootProject.ext.buildToolsVersion
 
     defaultConfig {
         applicationId "com.trtc.demo"
@@ -11,6 +10,8 @@ android {
         versionCode 1
         versionName "1.0"
         multiDexEnabled true
+        // FaceBeauty 授权 AppId，在根目录 gradle.properties 中修改
+        buildConfigField "String", "FACE_BEAUTY_APP_ID", "\"${project.findProperty('FACE_BEAUTY_APP_ID') ?: 'YOUR_APPID'}\""
         ndk {
             abiFilters "armeabi-v7a", "arm64-v8a"
         }

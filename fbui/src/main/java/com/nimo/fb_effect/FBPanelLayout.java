@@ -231,6 +231,8 @@
       tvPanelSticker.setOnClickListener(new View.OnClickListener() {
         @Override public void onClick(View v) { showPanel(FBViewState.STICKER); }
       });
+      //切换栏置于贴纸层上方，避免点击事件被 StickerView 拦截
+      findViewById(R.id.ll_panel_switch).bringToFront();
       //初始化View的时候记得把美颜的参数进行应用
       FBUICacheUtils.initCache(true);
       //获取屏幕宽高
